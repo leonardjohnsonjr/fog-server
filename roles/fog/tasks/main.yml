@@ -1,0 +1,42 @@
+---
+- name: Ensure necessary packages are installed
+  yum:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - wget
+    - tar
+    - httpd
+    - php
+    - mariadb-server
+    - mariadb
+
+- name: Start and enable necessary services
+  systemd:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop:
+    - mariadb
+    - httpd
+
+- name: Download FOG installer
+  get_url:
+    url: "{{ fog_installer_url }}"
+    dest: /tmp/fog-installer.tar.gz
+
+- name: Extract FOG installer
+  unarchive:
+    src: /tmp/fog-installer.tar.gz
+    dest: "{{ fog_base_dir }}"
+    remote_src: yes
+
+- name: Configure .fogsettings
+  template:
+    src: .fogsettings.j2
+    dest: "{{ fog_base_dir }}/.fogsettings"
+
+- name: Run FOG installer
+  command: "./bin/installfog.sh"
+  args:
+    chdir: "{{ fog_base_dir }}/fogproject-master"
