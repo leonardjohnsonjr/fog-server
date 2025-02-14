@@ -22,12 +22,12 @@
 
 - name: Download FOG installer
   get_url:
-    url: "{{ fog_installer_url }}"
-    dest: /tmp/fog-installer.tar.gz
+    url: "https://github.com/FOGProject/fogproject/archive/{{ fog_version }}.tar.gz"
+    dest: "/tmp/fog-{{ fog_version }}.tar.gz"
 
 - name: Extract FOG installer
   unarchive:
-    src: /tmp/fog-installer.tar.gz
+    src: "/tmp/fog-{{ fog_version }}.tar.gz"
     dest: "{{ fog_base_dir }}"
     remote_src: yes
 
