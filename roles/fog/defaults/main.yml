@@ -1,3 +1,5 @@
+---
+fog_version: 1.5.9
 fog_language: en
 fog_db_host: localhost
 fog_db_name: fog
