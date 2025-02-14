@@ -1,0 +1,5 @@
+fog_language: en
+fog_db_host: localhost
+fog_db_name: fog
+fog_db_user: fog_user
+fog_admin_user: admin
