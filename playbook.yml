@@ -1,0 +1,6 @@
+---
+- name: Install and Configure FOG
+  hosts: fog-server
+  become: true
+  roles:
+    - fog
