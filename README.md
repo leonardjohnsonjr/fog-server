@@ -30,7 +30,7 @@ This README would normally document whatever steps are necessary to get your app
 
 ### Variable File(s) ###
 
-# roles/fog/defaults/main.yml #
+#### roles/fog/defaults/main.yml ####
 fog_version: 1.5.9
 fog_base_dir: /opt/fog
 fog_language: en
@@ -39,7 +39,7 @@ fog_db_name: fog
 fog_db_user: fog_user
 fog_admin_user: admin
 
-# roles/fog/vault/secrets.yml #
+#### roles/fog/vault/secrets.yml ####
 Use this command to encrypt the secects file: ansible-vault encrypt roles/fog/vault/secrets.yml
 
 vault_db_root_password: 'secure_root_password'
