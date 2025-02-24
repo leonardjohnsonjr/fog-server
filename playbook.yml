@@ -1,6 +1,8 @@
 ---
 - name: Install and Configure FOG
-  hosts: fog-server
+  hosts: all
+  vars_files:
+  - roles/fog/vault/secrets.yml
   become: true
   roles:
     - fog
