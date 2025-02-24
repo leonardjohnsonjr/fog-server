@@ -10,6 +10,8 @@
     - php
     - mariadb-server
     - mariadb
+  tags:
+  - install_software
 
 - name: Start and enable necessary services
   systemd:
@@ -19,24 +21,54 @@
   loop:
     - mariadb
     - httpd
+  tags:
+  - start_services
 
 - name: Download FOG installer
   get_url:
     url: "https://github.com/FOGProject/fogproject/archive/{{ fog_version }}.tar.gz"
     dest: "/tmp/fog-{{ fog_version }}.tar.gz"
+  tags:
+  - download_fog
+
+- name: create "{{ fog_base_dir }}" directory for unarchiving
+  file:
+    path: "{{ fog_base_dir }}"
+    state: directory
+  tags:
+  - create_dir_extract
 
 - name: Extract FOG installer
   unarchive:
     src: "/tmp/fog-{{ fog_version }}.tar.gz"
     dest: "{{ fog_base_dir }}"
     remote_src: yes
+  tags:
+  - extract_fog
 
 - name: Configure .fogsettings
   template:
     src: .fogsettings.j2
     dest: "{{ fog_base_dir }}/.fogsettings"
+  tags:
+  - copy_config
 
-- name: Run FOG installer
-  command: "./bin/installfog.sh"
-  args:
-    chdir: "{{ fog_base_dir }}/fogproject-master"
+- name: Disable SELinux
+  ansible.posix.selinux:
+    state: disabled
+  tags:
+  - disable_selinux
+
+- name: Reboot machine and send a message
+  ansible.builtin.reboot:
+    msg: "Rebooting machine in 5 seconds"
+  tags:
+  - reboot
+
+# This does not work currently. It prompts for all sorts of questions.
+#- name: Run FOG installer
+#  command: "./bin/installfog.sh"
+#  args:
+#    chdir: "{{ fog_base_dir }}/fogproject-{{ fog_version }}"
+#  tags:
+#  - run_installer
