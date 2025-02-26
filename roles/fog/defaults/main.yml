@@ -1,5 +1,5 @@
 ---
-fog_version: 1.5.9
+fog_version: 1.5.10.41
 fog_base_dir: /opt/fog
 fog_language: en
 fog_db_host: localhost
