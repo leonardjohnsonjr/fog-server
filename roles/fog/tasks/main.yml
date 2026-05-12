@@ -46,10 +46,10 @@
   tags:
   - extract_fog
 
-- name: Configure .fogsettings
+- name: Configure .fogsettings in extracted source directory
   template:
     src: .fogsettings.j2
-    dest: "{{ fog_base_dir }}/.fogsettings"
+    dest: "{{ fog_base_dir }}/fogproject-{{ fog_version }}/.fogsettings"
   tags:
   - copy_config
 
@@ -65,10 +65,19 @@
   tags:
   - reboot
 
-# This does not work currently. It prompts for all sorts of questions.
-#- name: Run FOG installer
-#  command: "./bin/installfog.sh"
-#  args:
-#    chdir: "{{ fog_base_dir }}/fogproject-{{ fog_version }}"
-#  tags:
-#  - run_installer
+- name: Run FOG installer with non-interactive mode
+  command: "./bin/installfog.sh -y"
+  args:
+    chdir: "{{ fog_base_dir }}/fogproject-{{ fog_version }}"
+  register: fog_install_result
+  failed_when: fog_install_result.rc != 0
+  changed_when: "'Installation completed' in fog_install_result.stdout or 'success' in fog_install_result.stdout.lower()"
+  timeout: 600
+  tags:
+  - run_installer
+
+- name: Display FOG installer output for troubleshooting
+  debug:
+    var: fog_install_result
+  tags:
+  - run_installer
